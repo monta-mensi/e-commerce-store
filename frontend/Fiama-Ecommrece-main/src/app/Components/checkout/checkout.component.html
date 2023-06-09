@@ -1,0 +1,117 @@
+<div class="breadcrumb-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-inner text-center">
+                    <h1 class="page-title">Checkout</h1>
+                    <div class="breadcrumb-list">
+                        <ul>
+                            <li>
+                                <a routerLink="/home">Home</a>
+                            </li>
+                            <li>Checkout</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="checkout-area mb-100">
+    <div class="container">
+        <div class="row">
+            
+            <div class="col-lg-6">
+                <div class="checkout-payment-method mt-50">
+                    <h4 class="title-2">Payment Method</h4>
+                    <div id="checkout-acc">
+                       <div class="card">
+                        <h5 class="card-title collapsed" role="button" data-bs-toggle="collapse" data-bs-target="#faq-item-2-1" aria-expanded="false">
+                            Check payments
+                        </h5>
+                        <div id="faq-item-2-1" class="collapse" data-bs-parent="#checkout-acc">
+                            <div class="card-body">
+                                <p>
+                                    Please send a check to Store Name, Store Street,
+                                    Store Town, Store State / County, Store Postcode.
+                                </p>
+                            </div>
+                        </div>
+                       </div>
+                       <div class="card">
+                        <h5 class="card-title collapsed" role="button" data-bs-toggle="collapse" data-bs-target="#faq-item-2-2" aria-expanded="false">
+                            Cash on delivery
+                        </h5>
+                        <div id="faq-item-2-2" class="collapse" data-bs-parent="#checkout-acc">
+                            <div class="card-body">
+                                <p>
+                                    Pay with cash upon delivery.
+                                </p>
+                            </div>
+                        </div>
+                       </div>
+                       <div class="card">
+                        <h5 class="card-title collapsed" role="button" data-bs-toggle="collapse" data-bs-target="#faq-item-2-3" aria-expanded="false">
+                            PayPal
+                            <img src="assets/images/payment-3.png">
+                        </h5>
+                        <div id="faq-item-2-3" class="collapse" data-bs-parent="#checkout-acc">
+                            <div class="card-body">
+                                <p>
+                                    Pay via PayPal; you can pay with your
+                                    credit card if you don’t have a PayPal account.
+                                </p>
+                            </div>
+                        </div>
+                       </div>
+                    </div>
+                    <div class="payment-note mt-30 mb-30">
+                        <p>
+                            Your personal data will be used to process your order,
+                            support your experience throughout this website, and for
+                            other purposes described in our privacy policy.
+                        </p>
+                    </div>
+                    <button class="btn theme-btn-1 btn-effect-1 text-uppercase" type="submit">Proceed to payment</button>
+                </div>
+            </div>
+            <div class="col-lg-6" >
+                <div class="shoping-cart-total mt-50">
+                    <h4>Cart Totals</h4>
+                    <table class="table">
+                        <tbody>
+                            <tr *ngFor="let cart of cartItems">
+                                <td>
+                                    {{cart.product.nom}} 
+                                    <strong>× {{cart.quantity}}</strong>
+                                </td>
+                                <td>{{cart.product.prix_unitaire * cart.quantity}}</td>
+                            </tr>
+      
+
+                            <tr>
+                                <td>
+                                    Delivery Cost
+                                </td>
+                                <td>10</td>
+                            </tr>
+                            <tr>
+                                <td>
+                                    Vat
+                                </td>
+                                <td>00.00</td>
+                            </tr>
+                            <tr>
+                                <td><strong>Order Total</strong></td>
+                                <td><strong>{{totals.orderTotals}}</strong></td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-brands></app-brands>

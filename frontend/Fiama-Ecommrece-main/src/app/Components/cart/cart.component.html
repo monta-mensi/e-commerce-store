@@ -1,0 +1,98 @@
+<div class="breadcrumb-area">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="breadcrumb-inner text-center">
+                    <h1 class="page-title">Cart</h1>
+                    <div class="breadcrumb-list">
+                        <ul>
+                            <li>
+                                <a routerLink="/home">Home</a>
+                            </li>
+                            <li>Cart</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="shoping-cart-area mb-100">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class="shoping-cart-inner">
+                    <div class="shoping-cart-table table-responsive">
+                        <table class="table">
+                            <tbody>
+                                <tr  *ngFor="let cart of cartItems">
+                                    <td class="cart-product-remove" (click)="deleteCatItem(cart.id)">x</td>
+                                    <td class="cart-product-image">
+                                        <a routerLink="/shop-details">
+                                            <img *ngIf="cart.product.photo" [src]="cart.product.photo">
+                                            <img *ngIf="!cart.product.photo" [src]="'../assets/images/noImage.jpg'">
+                                        </a>
+                                    </td>
+                                    <td class="cart-product-info">
+                                        <h4>
+                                            <a routerLink="/shop-details">{{cart.product.nom}}</a>
+                                        </h4>
+                                    </td>
+                                    <td class="cart-product-price">{{cart.product.prix_unitaire}}</td>
+                                    <td class="cart-product-quantity">
+                                        <div class="cart-plus-minus">
+                                            <input [(ngModel)]="cart.quantity" type="text" value="02" name="qtybutton" class="cart-plus-minus-box">
+                                        </div>
+                                    </td>
+                                    <td class="cart-product-subtotal">{{cart.quantity * cart.product.prix_unitaire}}</td>
+                                </tr>
+
+                        
+                                <tr class="cart-coupon-row">
+                                    <td colspan="6">
+                                        <div class="cart-coupon">
+                                            <input type="text" placeholder="Coupon code">
+                                            <button type="submit" class="btn theme-btn-2 btn-effect-2">Apply Coupon</button>
+                                        </div>
+                                    </td>
+                                    <td>
+                                        <button type="submit" class="btn theme-btn-2 btn-effect-2" (click)="updateCart()">Update Cart</button>
+                                    </td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="shoping-cart-total mt-50">
+                        <h4>Cart Totals</h4>
+                        <table class="table">
+                            <tbody>
+                                <tr>
+                                    <td>Cart Subtotal</td>
+                                    <td>{{totals.cartSubtotal}}</td>
+                                </tr>
+                                <tr>
+                                    <td>Shipping and Handing</td>
+                                    <td>{{totals.shippingAndHanding}}</td>
+                                </tr>
+                                <tr>
+                                    <td>Vat</td>
+                                    <td>{{totals.vat}}</td>
+                                </tr>
+                                <tr>
+                                    <td><strong>Order Total</strong></td>
+                                    <td><strong>{{totals.orderTotals}}</strong></td>
+                                </tr>
+                            </tbody>
+                        </table>
+                        <div class="btn-wrapper text-right">
+                            <a routerLink="/checkout" class="theme-btn-1 btn btn-effect-1">Proceed to checkout</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-brands></app-brands>

@@ -1,0 +1,85 @@
+
+
+<app-slider></app-slider>
+
+<div class="feature-area mt--65">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-12">
+                <div class=" feature-wrap ltn__border section-bg-6">
+                    <div class="feature-item">
+                        <div class="feature-icon">
+                         <img src="assets/svg/8-trolley.svg">
+                        </div>
+                        <div class="feature-info">
+                         <h4>Free shipping</h4>
+                         <p>On all orders over $49.00</p>
+                        </div>
+                     </div>
+                     <div class="feature-item">
+                        <div class="feature-icon">
+                         <img src="assets/svg/9-money.svg">
+                        </div>
+                        <div class="feature-info">
+                         <h4>15 days returns</h4>
+                         <p>Moneyback guarantee</p>
+                        </div>
+                     </div>
+                     <div class="feature-item">
+                        <div class="feature-icon">
+                         <img src="assets/svg/10-credit-card.svg">
+                        </div>
+                        <div class="feature-info">
+                         <h4>Secure checkout</h4>
+                         <p>Protected by Paypal</p>
+                        </div>
+                     </div>
+                     <div class="feature-item">
+                        <div class="feature-icon">
+                         <img src="assets/svg/11-gift-card.svg">
+                        </div>
+                        <div class="feature-info">
+                         <h4>Offer & gift here</h4>
+                         <p>On all orders over</p>
+                        </div>
+                     </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="product-area pb-40 pt-65">
+    <div class="container">
+        <div class="section-title-area text-center">
+           <h1 class="section-border section-title">Products</h1>
+        </div>
+        <div class="row justify-content-center">
+            <div class="col-lg-3 col-md-4 col-sm-6" *ngFor="let product of products">
+              <div class="product-item text-center">
+                <div class="product-img">
+                    <a [routerLink]="['/shop-details', product.id]">
+                        <img *ngIf="product.photo" [src]="product.photo">
+                        <img *ngIf="!product.photo" [src]="'../assets/images/noImage.jpg'">
+                      </a>
+                      
+
+            </div>
+                <div class="product-info">
+                  <h2 class="product-title">
+                    <a routerLink="/shop-details">
+                      {{ product.nom }}  <!-- replace "product.name" with the actual name property of your Product model -->
+                    </a>
+                  </h2>
+                  <div class="product-price">
+                    <span>{{ product.prix_unitaire }} <!-- replace "product.price" with the actual price property of your Product model --></span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+          
+    </div>
+</div>
+
+<app-brands></app-brands>
